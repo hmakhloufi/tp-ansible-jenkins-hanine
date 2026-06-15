@@ -1,0 +1,7 @@
+---
+- name: Déploiement de Jenkins
+  hosts: webservers
+  become: yes
+  roles:
+    - jenkins
+

@@ -1,0 +1,6 @@
+---
+- name: Déploiement Apache sur les serveurs web
+  hosts: webservers
+  become: yes
+  roles:
+    - apache

@@ -1,0 +1,20 @@
+plugin: amazon.aws.aws_ec2
+regions:
+  - eu-west-1
+filters:
+  instance-state-name: running
+  tag:Name:
+    - at-devops-hanine-1
+    - at-devops-hanine-2
+keyed_groups:
+  - key: tags.Name
+    prefix: ""
+    separator: ""
+hostnames:
+ #- tag:Name
+  - ip-address
+compose:
+  ansible_user: "'ubuntu'"
+
+groups:
+  webservers: "'at-devops-hanine-1' in tags.Name or 'at-devops-hanine-2' in tags.Name"
